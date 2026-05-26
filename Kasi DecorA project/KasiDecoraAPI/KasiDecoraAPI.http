@@ -1,0 +1,6 @@
+@KasiDecoraAPI_HostAddress = http://localhost:5075
+
+GET {{KasiDecoraAPI_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

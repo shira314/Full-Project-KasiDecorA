@@ -1,0 +1,134 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Map</title>
+
+    <link rel="stylesheet"
+          href="https://unpkg.com/leaflet/dist/leaflet.css" />
+
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+    <style>
+        html, body {
+            height: 100%;
+            margin: 0;
+        }
+
+        #map {
+            width: 100%;
+            height: 100%;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="map"></div>
+
+    <script>
+        var map = L.map('map').setView([32.0853, 34.7818], 8);
+
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '© OpenStreetMap'
+        }).addTo(map);
+
+        var marker;
+
+        async function setCountry(country) {
+            try {
+                let url =
+                    "https://nominatim.openstreetmap.org/search?format=jsonv2" +
+                    "&q=" + encodeURIComponent(country) +
+                    "&limit=1";
+
+                let response = await fetch(url);
+                let data = await response.json();
+
+                if (data && data.length > 0) {
+                    let lat = parseFloat(data[0].lat);
+                    let lon = parseFloat(data[0].lon);
+
+                    map.setView([lat, lon], 6);
+                }
+            }
+            catch {
+                map.setView([32.0853, 34.7818], 8);
+            }
+        }
+
+        async function searchAddress(address) {
+            try {
+                let url =
+                    "https://nominatim.openstreetmap.org/search?format=jsonv2" +
+                    "&q=" + encodeURIComponent(address) +
+                    "&limit=1" +
+                    "&accept-language=en";
+
+                let response = await fetch(url);
+                let data = await response.json();
+
+                if (data && data.length > 0) {
+                    let lat = parseFloat(data[0].lat);
+                    let lon = parseFloat(data[0].lon);
+                    let displayName = data[0].display_name;
+
+                    if (marker) {
+                        map.removeLayer(marker);
+                    }
+
+                    marker = L.marker([lat, lon]).addTo(map);
+                    map.setView([lat, lon], 16);
+
+                    window.chrome.webview.postMessage(displayName);
+                }
+                else {
+                    window.chrome.webview.postMessage("Address not found");
+                }
+            }
+            catch {
+                window.chrome.webview.postMessage("Address search failed");
+            }
+        }
+
+        map.on('click', async function (e) {
+            if (marker) {
+                map.removeLayer(marker);
+            }
+
+            marker = L.marker(e.latlng).addTo(map);
+
+            let lat = e.latlng.lat;
+            let lng = e.latlng.lng;
+
+            window.chrome.webview.postMessage("Loading address...");
+
+            try {
+                let url =
+                    "https://nominatim.openstreetmap.org/reverse?format=jsonv2" +
+                    "&lat=" + lat +
+                    "&lon=" + lng +
+                    "&accept-language=en";
+
+                let response = await fetch(url);
+                let data = await response.json();
+
+                if (data && data.display_name) {
+                    window.chrome.webview.postMessage(data.display_name);
+                }
+                else {
+                    window.chrome.webview.postMessage(
+                        "Lat: " + lat.toFixed(5) + " , Lng: " + lng.toFixed(5)
+                    );
+                }
+            }
+            catch {
+                window.chrome.webview.postMessage(
+                    "Lat: " + lat.toFixed(5) + " , Lng: " + lng.toFixed(5)
+                );
+            }
+        });
+    </script>
+
+</body>
+</html>

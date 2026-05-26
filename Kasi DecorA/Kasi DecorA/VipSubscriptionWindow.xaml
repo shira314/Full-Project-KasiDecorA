@@ -1,0 +1,67 @@
+﻿<Window x:Class="Kasi_DecorA.VipSubscriptionWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="VIP Membership" Height="450" Width="450" 
+        WindowStyle="None" AllowsTransparency="True" Background="Transparent" WindowStartupLocation="CenterScreen">
+
+    <Border Background="#1A1A1A" CornerRadius="25" BorderBrush="Pink" BorderThickness="2" Padding="30">
+        <StackPanel VerticalAlignment="Center">
+            <TextBlock x:Name="txtVipTitle"
+           Text="🎁 KAWAII VIP CLUB"
+           Foreground="Pink"
+           FontSize="26"
+           FontWeight="Bold"
+           HorizontalAlignment="Center"
+           Margin="0,0,0,15"
+           FontFamily="Modern No. 20"/>
+
+            <TextBlock Text="Join our VIP Club for only $9.90/month!" Foreground="White" FontSize="18" FontWeight="SemiBold" HorizontalAlignment="Center" Margin="0,5"/>
+
+            <TextBlock x:Name="txtVipDescription"
+           Text="VIP members get 10% off every order, plus access to special surprises and exclusive benefits! 🐾 Every 1st of the month, a special package with hand-picked surprise items will be sent directly to your home! 🐾"
+           Foreground="Gray"
+           FontSize="14"
+           HorizontalAlignment="Center"
+           TextWrapping="Wrap"
+           TextAlignment="Center"
+           Margin="0,15"/>
+
+            <StackPanel x:Name="PaymentSection" Visibility="Collapsed" Margin="0,10">
+                <TextBlock Text="Select Your Card:" Foreground="Pink" HorizontalAlignment="Center" Margin="0,0,0,5"/>
+
+                <ComboBox x:Name="CardsComboBox" Width="250" Height="35" 
+                          DisplayMemberPath="CardNumber" 
+                          Background="#333333" Foreground="Black"/>
+
+                <Button Content="COMPLETE PAYMENT ✨" Click="CompletePayment_Click" 
+                        Background="Pink" Foreground="Black" FontWeight="Bold" 
+                        Width="200" Height="45" Margin="0,20,0,0" Cursor="Hand">
+                    <Button.Style>
+                        <Style TargetType="Button">
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="Button">
+                                        <Border Background="{TemplateBinding Background}" CornerRadius="10">
+                                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        </Border>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                        </Style>
+                    </Button.Style>
+                </Button>
+            </StackPanel>
+
+            <StackPanel x:Name="InitialButtons" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,20,0,0">
+                <Button x:Name="btnSubscribe"
+        Content="I'M IN! ✨"
+        Click="Subscribe_Initial_Click"
+                        Background="Pink" Foreground="Black" FontWeight="Bold" Width="130" Height="45" Margin="10,0" Cursor="Hand"/>
+
+                <Button Content="NOT NOW" Click="Cancel_Click" 
+                        Background="Transparent" Foreground="White" BorderBrush="Pink" 
+                        Width="130" Height="45" Margin="10,0" Cursor="Hand"/>
+            </StackPanel>
+        </StackPanel>
+    </Border>
+</Window>

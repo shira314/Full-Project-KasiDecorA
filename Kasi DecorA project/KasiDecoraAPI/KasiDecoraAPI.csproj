@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+	  <PropertyGroup>
+		    <TargetFramework>net8.0</TargetFramework>
+		    <Nullable>enable</Nullable>
+		    <ImplicitUsings>enable</ImplicitUsings>
+		 
+	</PropertyGroup>
+
+	  <ItemGroup>
+		    <PackageReference Include="Swashbuckle.AspNetCore" Version="6.6.2" />
+		 
+	</ItemGroup>
+
+	  <ItemGroup>
+		    <ProjectReference Include="..\ViewModel\ViewModel.csproj" />
+		 
+	</ItemGroup>
+
+	  <ItemGroup>
+		    <Reference Include="Model">
+			      <HintPath>..\Model\bin\Debug\net8.0\Model.dll</HintPath>
+			   
+		</Reference>
+		    <Reference Include="MyService">
+			      <HintPath>..\MyService\bin\Debug\net8.0\MyService.dll</HintPath>
+			   
+		</Reference>
+		    <Reference Include="ViewModel">
+			      <HintPath>..\MyService\bin\Debug\net8.0\ViewModel.dll</HintPath>
+			   
+		</Reference>
+		 
+	</ItemGroup>
+
+</Project>
