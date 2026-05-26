@@ -28,14 +28,10 @@
     <PackageReference Include="System.Net.Http.Json" Version="10.0.3" />
   </ItemGroup>
 
-  <ItemGroup>
-    <Reference Include="Model">
-      <HintPath>..\..\Kasi DecorA project\MyService\bin\Debug\net8.0\Model.dll</HintPath>
-    </Reference>
-    <Reference Include="MyService">
-      <HintPath>..\..\Kasi DecorA project\MyService\bin\Debug\net8.0\MyService.dll</HintPath>
-    </Reference>
-  </ItemGroup>
+	<ItemGroup>
+		<ProjectReference Include="..\..\Kasi DecorA project\Model\Model.csproj" />
+		<ProjectReference Include="..\..\Kasi DecorA project\MyService\MyService.csproj" />
+	</ItemGroup>
 
   <ItemGroup>
     <Resource Include="Images\BASICPAGE.jpeg">
